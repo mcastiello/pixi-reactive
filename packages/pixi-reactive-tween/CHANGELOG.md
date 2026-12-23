@@ -1,0 +1,17 @@
+# pixi-reactive-tween
+
+## 0.2.0
+
+### Minor Changes
+
+- 4e7653a: Require React 19 and PixiJS 8. Migrate the renderer, assets, graphics, and filters to PixiJS 8 while preserving the reactive scene API and documentation examples. Keep the existing particle configuration with PixiJS's native `ParticleContainer`. Use the official Spine PixiJS 8 runtime for Spine 4.3 exports.
+
+### Patch Changes
+
+- 4e7653a: Move Pixi Reactive and its extensions into one pnpm workspace. Update the build tooling and compatible dependencies while preserving the PixiJS 5 and React 17 APIs.
+  
+  Release canvas renderers, texture listeners, and particle emitters on unmount. Initialize the Spine runtime for PixiJS 5 and use seconds for its frame updates. Dispatch tween loop and alternate callbacks.
+- Updated dependencies [4e7653a]
+- Updated dependencies [4e7653a]
+- Updated dependencies [4e7653a]
+  - pixi-reactive@2.0.0

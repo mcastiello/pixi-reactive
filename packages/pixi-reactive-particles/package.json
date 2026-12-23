@@ -1,6 +1,6 @@
 {
   "name": "pixi-reactive-particles",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "description": "Integrate support for Particle Effects into the pixi-reactive library",
   "author": "mcastiello",
   "license": "MIT",

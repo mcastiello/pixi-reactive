@@ -1,5 +1,7 @@
 export type PointerContextType = {
+  /** Horizontal position from the canvas's left edge in backing pixels. */
   x: number;
+  /** Vertical position from the canvas's top edge in backing pixels. */
   y: number;
   over: boolean;
   selected: boolean;
@@ -7,13 +9,10 @@ export type PointerContextType = {
 
 export enum PointerContextActionType {
   UpdatePosition,
-  StartOver,
   EndOver,
   StartInteraction,
   EndInteraction
 }
-export type PointerContextAction = {
-  type: PointerContextActionType;
-  x?: number;
-  y?: number;
-};
+export type PointerContextAction =
+  | { type: PointerContextActionType.UpdatePosition; x: number; y: number }
+  | { type: Exclude<PointerContextActionType, PointerContextActionType.UpdatePosition> };

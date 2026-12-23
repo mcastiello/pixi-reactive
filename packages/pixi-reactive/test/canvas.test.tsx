@@ -118,6 +118,39 @@ it.each([
   expect(renderer.background).toEqual({ color: 0x224466, alpha: 1 });
 });
 
+it('reports canvas coordinates for pointer events from a nested HTML overlay', /** Checks the public pointer callback against the displayed canvas position and backing size. */ async () => {
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 180, 90));
+  const onInteractionUpdate = vi.fn();
+  const view = render(
+    <PixiCanvas retina onInteractionUpdate={onInteractionUpdate}>
+      <div><button type="button">Overlay</button></div>
+    </PixiCanvas>,
+  );
+  await act(/** Waits for the canvas to acquire its backing dimensions. */ async () => {});
+  const canvas = view.host.querySelector('canvas')!;
+  const overlay = view.host.querySelector('button')!;
+  vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue(new DOMRect(140, 90, 120, 60));
+
+  act(/** Dispatches the actual React capture events from the overlay. */ () => {
+    const position = { bubbles: true, clientX: 155, clientY: 105 };
+    overlay.dispatchEvent(new MouseEvent('pointerover', position));
+    overlay.dispatchEvent(new MouseEvent('pointermove', position));
+  });
+
+  expect(onInteractionUpdate).toHaveBeenLastCalledWith({ x: 45, y: 45, over: true, selected: false });
+  onInteractionUpdate.mockClear();
+
+  act(/** Moves between two descendants of the same canvas wrapper. */ () => {
+    overlay.dispatchEvent(new MouseEvent('pointerout', { bubbles: true, relatedTarget: canvas }));
+  });
+  expect(onInteractionUpdate).not.toHaveBeenCalled();
+
+  act(/** Leaves the scene while retaining the last canvas position. */ () => {
+    canvas.dispatchEvent(new MouseEvent('pointerout', { bubbles: true, relatedTarget: document.body }));
+  });
+  expect(onInteractionUpdate).toHaveBeenLastCalledWith({ x: 45, y: 45, over: false, selected: false });
+});
+
 it('uses the new dimensions when a canvas resizes during WebGL initialization', /** Checks that the implementation uses the new dimensions when a canvas resizes during WebGL initialization. */ async () => {
   /** Completes renderer initialization after the fixture has changed the canvas size. */
   let finish: () => void = () => {};

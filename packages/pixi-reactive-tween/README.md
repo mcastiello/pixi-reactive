@@ -1,4 +1,4 @@
-# pixi-reactive-tween
+# @mcastiello/pixi-reactive-tween
 
 > Add support for tween animations to the pixi-reactive library
 >
@@ -7,24 +7,24 @@
 > - [useTweenAnimation Hook](https://mcastiello.github.io/pixi-reactive/#/index/hooks/usetweenanimation/)
 > - [TweenContext](https://mcastiello.github.io/pixi-reactive/#/contexts/tweencontext/)
 
-[![NPM](https://img.shields.io/npm/v/pixi-reactive-tween.svg)](https://www.npmjs.com/package/pixi-reactive-tween)
+[![NPM](https://img.shields.io/npm/v/@mcastiello/pixi-reactive-tween.svg)](https://www.npmjs.com/package/@mcastiello/pixi-reactive-tween)
 
 ## Install
 
 ```bash
-npm install pixi-reactive-tween
+npm install @mcastiello/pixi-reactive-tween
 ```
 or
 ```bash
-pnpm add pixi-reactive-tween
+pnpm add @mcastiello/pixi-reactive-tween
 ```
 
 ## Usage
 
 ```tsx
 import React, { useState } from 'react';
-import { Easing, PixiTween, TweenState } from 'pixi-reactive-tween';
-import { Rectangle, FillStyle, PixiCanvas, PixiGraphics, PixiRenderTexture, PixiSprite, ColorMatrixFilter, HueEffect } from 'pixi-reactive';
+import { Easing, PixiTween, TweenState } from '@mcastiello/pixi-reactive-tween';
+import { Rectangle, FillStyle, PixiCanvas, PixiGraphics, PixiRenderTexture, PixiSprite, ColorMatrixFilter, HueEffect } from '@mcastiello/pixi-reactive';
 
 const PixiTweenExample: React.FC = () => {
   const [size, setSize] = useState({ width: 0, height: 0 });

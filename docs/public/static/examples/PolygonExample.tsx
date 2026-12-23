@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineStyle, PixiCanvas, PixiGraphics, Polygon, Point } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, Polygon, Point } from '@mcastiello/pixi-reactive';
 
 const PolygonExample: React.FC = () => {
   return (

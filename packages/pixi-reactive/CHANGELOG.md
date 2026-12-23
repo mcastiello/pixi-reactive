@@ -1,4 +1,4 @@
-# pixi-reactive
+# @mcastiello/pixi-reactive
 
 ## 2.0.0
 

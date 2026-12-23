@@ -1,6 +1,6 @@
 import React from 'react';
 import EnumeratorList from '../EnumeratorList';
-import { FontVariant } from 'pixi-reactive';
+import { FontVariant } from '@mcastiello/pixi-reactive';
 
 /** Lists the named values and examples for the FontVariant enum. */
 const FontVariantDoc: React.FC = () => {

@@ -1,4 +1,4 @@
-# pixi-reactive-spine
+# @mcastiello/pixi-reactive-spine
 
 ## 0.2.0
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineStyle, PixiCanvas, PixiGraphics, QuadraticCurve } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, QuadraticCurve } from '@mcastiello/pixi-reactive';
 
 const QuadraticCurveExample: React.FC = () => {
   return (

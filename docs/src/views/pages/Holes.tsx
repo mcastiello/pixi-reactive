@@ -1,5 +1,5 @@
 import { Block } from 'framework7-react';
-import { FillStyle, PixiCanvas, PixiGraphics, Holes, Rectangle, Circle } from 'pixi-reactive';
+import { FillStyle, PixiCanvas, PixiGraphics, Holes, Rectangle, Circle } from '@mcastiello/pixi-reactive';
 import React from 'react';
 import CodeViewer from '../CodeViewer';
 import { StyledIntroduction, StyledTitle } from '../StyledComponents';

@@ -1,6 +1,6 @@
 import React from 'react';
 import EnumeratorList from '../EnumeratorList';
-import { FontWeight } from 'pixi-reactive';
+import { FontWeight } from '@mcastiello/pixi-reactive';
 
 /** Lists the named values and examples for the FontWeight enum. */
 const FontWeightDoc: React.FC = () => {

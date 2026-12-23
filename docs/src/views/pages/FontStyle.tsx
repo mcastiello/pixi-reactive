@@ -1,6 +1,6 @@
 import React from 'react';
 import EnumeratorList from '../EnumeratorList';
-import { FontStyle } from 'pixi-reactive';
+import { FontStyle } from '@mcastiello/pixi-reactive';
 
 /** Lists the named values and examples for the FontStyle enum. */
 const FontStyleDoc: React.FC = () => {

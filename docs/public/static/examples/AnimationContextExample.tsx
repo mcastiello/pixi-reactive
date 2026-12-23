@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useReducer } from 'react';
-import { PixiCanvas, PixiTexture, PixiTilingSprite, AnimationContext } from 'pixi-reactive';
+import { PixiCanvas, PixiTexture, PixiTilingSprite, AnimationContext } from '@mcastiello/pixi-reactive';
 
 type AnimatedBackgroundProps = { src: string; speed: number; scale?: number };
 

@@ -1,5 +1,5 @@
 import React, { useReducer } from 'react';
-import { PixiCanvas, PixiTexture, PixiTilingSprite, PixiMask } from 'pixi-reactive';
+import { PixiCanvas, PixiTexture, PixiTilingSprite, PixiMask } from '@mcastiello/pixi-reactive';
 
 const PixiMaskExample: React.FC<{ enabled: boolean }> = ({ enabled }) => {
   const [position, update] = useReducer((x) => x - 1, 0);

@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineStyle, PixiCanvas, PixiGraphics, Star, LineCap } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, Star, LineCap } from '@mcastiello/pixi-reactive';
 
 const LineStyleExample: React.FC = () => {
   return (

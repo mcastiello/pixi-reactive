@@ -8,7 +8,7 @@ import {
   RenderingContext,
   useAnimatedProgress,
   PixiHtmlContainer
-} from 'pixi-reactive';
+} from '@mcastiello/pixi-reactive';
 import styled from 'styled-components';
 
 const textures = {

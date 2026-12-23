@@ -1,13 +1,13 @@
 import { Block } from 'framework7-react';
 import React, { useCallback, useReducer } from 'react';
-import { PixiCanvas, PixiSprite, PixiTexture, PixiTilingSprite } from 'pixi-reactive';
+import { PixiCanvas, PixiSprite, PixiTexture, PixiTilingSprite } from '@mcastiello/pixi-reactive';
 import { Pages } from '../../pages';
 import CodeViewer from '../CodeViewer';
 import ComponentLink from '../ComponentLink';
 import PropsTable, { PropsDefinition, StyledCode } from '../PropsTable';
 import { StyledTitle, StyledSectionTitle, StyledIntroduction } from '../StyledComponents';
 import { genericEvents, genericProps } from './PixiContainer';
-import { PixiParticles } from 'pixi-reactive-particles';
+import { PixiParticles } from '@mcastiello/pixi-reactive-particles';
 import ThrusterConfig from '../thruster.json';
 
 export const spriteProps: PropsDefinition = [

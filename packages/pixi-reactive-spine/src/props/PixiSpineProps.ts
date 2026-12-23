@@ -1,7 +1,7 @@
 import type { Event, SkeletonData, TrackEntry } from '@esotericsoftware/spine-core';
 import type { ISpineDebugRenderer, Spine, SpineBoundsProvider } from '@esotericsoftware/spine-pixi-v8';
 import type { PointData, Ticker } from 'pixi.js';
-import type { PixiContainerProps } from 'pixi-reactive';
+import type { PixiContainerProps } from '@mcastiello/pixi-reactive';
 import type { Ref } from 'react';
 
 /** An animation to play immediately or queue on a Spine track. */

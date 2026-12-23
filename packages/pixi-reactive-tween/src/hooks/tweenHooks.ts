@@ -17,7 +17,7 @@ import {
   SteppedEase,
   Strong
 } from 'gsap';
-import { AnimationContext } from 'pixi-reactive';
+import { AnimationContext } from '@mcastiello/pixi-reactive';
 import { useCallback, useContext, useEffect, useReducer, useState } from 'react';
 import {
   EaseFunction,

@@ -74,10 +74,10 @@ vi.mock('react-syntax-highlighter', /** Substitutes a plain code preview for the
 }));
 vi.mock('react-syntax-highlighter/dist/esm/languages/prism/tsx', /** Supplies a stub grammar because these tests assert source text. */ () => ({ default: {} }));
 vi.mock('react-syntax-highlighter/dist/esm/styles/prism', /** Supplies a stub theme for the code preview. */ () => ({ darcula: {} }));
-vi.mock('pixi-reactive', /** Uses the deterministic renderer and real shared scene contexts. */ async () => (await import('./scenes')).sceneLibrary);
-vi.mock('pixi-reactive-particles', /** Exposes particle configuration as scene props without starting GPU rendering. */ async () => ({ PixiParticles: (await import('./scenes')).sceneNode('PixiParticles') }));
-vi.mock('pixi-reactive-spine', /** Represents the rig in docs tests that run without loaded atlas textures. */ async () => ({ PixiSpine: (await import('./scenes')).sceneNode('PixiSpine') }));
-vi.mock('pixi-reactive-tween', /** Keeps tween hooks available while substituting the declarative tween element. */ async () => ({
+vi.mock('@mcastiello/pixi-reactive', /** Uses the deterministic renderer and real shared scene contexts. */ async () => (await import('./scenes')).sceneLibrary);
+vi.mock('@mcastiello/pixi-reactive-particles', /** Exposes particle configuration as scene props without starting GPU rendering. */ async () => ({ PixiParticles: (await import('./scenes')).sceneNode('PixiParticles') }));
+vi.mock('@mcastiello/pixi-reactive-spine', /** Represents the rig in docs tests that run without loaded atlas textures. */ async () => ({ PixiSpine: (await import('./scenes')).sceneNode('PixiSpine') }));
+vi.mock('@mcastiello/pixi-reactive-tween', /** Keeps tween hooks available while substituting the declarative tween element. */ async () => ({
   ...(await import('../../packages/pixi-reactive-tween/src')),
   PixiTween: (await import('./scenes')).sceneNode('PixiTween'),
 }));
@@ -135,6 +135,7 @@ it('links to component pages and lists the named members of numeric enums', asyn
 
   expect(host.querySelector('a[href="#/index/components/pixicanvas/"]')?.textContent).toBe('PixiCanvas');
   expect(host.querySelector('a[href="/reference"]')?.getAttribute('target')).toBe('_blank');
+  expect(host.querySelector('pre')?.textContent).toContain("import { Example } from '@mcastiello/pixi-reactive';");
   expect(host.querySelector('pre')?.textContent).toContain('const visible = Example.Visible; // 3');
   expect(host.querySelector('pre')?.textContent).not.toContain('Example.3');
 });
@@ -200,6 +201,12 @@ it.each(Object.values(Pages))('%s renders its reference or example', async (name
     expect(fetchExample).toHaveBeenCalled();
     await vi.waitFor(/** Waits for the example source to reach the code pane. */ () => expect(host.querySelector('pre')?.textContent).toMatch(/\b(import|const)\b/));
   }
+});
+
+/** Checks the package import shown in each tween enum's generated example. */
+it.each([Pages.Easing, Pages.TweenDirection, Pages.TweenState])('%s shows the tween package import', async (name) => {
+  const { host } = await showPage(name);
+  expect(host.querySelector('pre')?.textContent).toContain(`import { ${name} } from '@mcastiello/pixi-reactive-tween';`);
 });
 
 /** Checks motion and particle creation when the thruster is enabled and disabled. */

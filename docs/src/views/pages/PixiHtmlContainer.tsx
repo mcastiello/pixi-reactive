@@ -1,5 +1,5 @@
 import { Block } from 'framework7-react';
-import { PixiCanvas, PixiHtmlContainer, PixiTilingSprite, PixiSprite, Overflow } from 'pixi-reactive';
+import { PixiCanvas, PixiHtmlContainer, PixiTilingSprite, PixiSprite, Overflow } from '@mcastiello/pixi-reactive';
 import React, { useCallback, useReducer, useState } from 'react';
 import styled from 'styled-components';
 import CodeViewer from '../CodeViewer';

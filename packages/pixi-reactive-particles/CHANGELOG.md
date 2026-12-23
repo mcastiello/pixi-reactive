@@ -1,4 +1,4 @@
-# pixi-reactive-particles
+# @mcastiello/pixi-reactive-particles
 
 ## 0.2.0
 

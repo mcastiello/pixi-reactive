@@ -1,6 +1,6 @@
 import { Block } from 'framework7-react';
 import React, { useReducer } from 'react';
-import { PixiCanvas, PixiTilingSprite, PixiSprite } from 'pixi-reactive';
+import { PixiCanvas, PixiTilingSprite, PixiSprite } from '@mcastiello/pixi-reactive';
 import CodeViewer from '../CodeViewer';
 import PropsTable, { PropsDefinition } from '../PropsTable';
 import { StyledTitle, StyledSectionTitle, StyledIntroduction } from '../StyledComponents';

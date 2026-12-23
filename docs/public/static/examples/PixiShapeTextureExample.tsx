@@ -1,5 +1,5 @@
 import React from 'react';
-import { Ellipse, FillStyle, LineStyle, PixiCanvas, PixiGraphics, Rectangle, ShapeTexture } from 'pixi-reactive';
+import { Ellipse, FillStyle, LineStyle, PixiCanvas, PixiGraphics, Rectangle, ShapeTexture } from '@mcastiello/pixi-reactive';
 
 const textures = {
   stars: './static/assets/slow-stars.png'

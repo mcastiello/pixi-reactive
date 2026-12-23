@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineStyle, PixiCanvas, PixiGraphics, Circle } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, Circle } from '@mcastiello/pixi-reactive';
 
 const CircleExample: React.FC = () => {
   return (

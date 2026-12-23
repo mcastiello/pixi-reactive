@@ -1,6 +1,6 @@
 import { Block } from 'framework7-react';
-import { Rectangle, FillStyle, PixiCanvas, PixiGraphics, PixiRenderTexture, PixiSprite, ColorMatrixFilter, HueEffect } from 'pixi-reactive';
-import { Easing, PixiTween, TweenState } from 'pixi-reactive-tween';
+import { Rectangle, FillStyle, PixiCanvas, PixiGraphics, PixiRenderTexture, PixiSprite, ColorMatrixFilter, HueEffect } from '@mcastiello/pixi-reactive';
+import { Easing, PixiTween, TweenState } from '@mcastiello/pixi-reactive-tween';
 import React, { useState } from 'react';
 import CodeViewer from '../CodeViewer';
 import PropsTable, { PropsDefinition, StyledCode } from '../PropsTable';
@@ -66,11 +66,11 @@ const PixiTweenDoc: React.FC = () => {
         <br />
         This component comes as an external plugin, so, in order to use it, you first need to install it as a dependency:
         <Block>
-          <StyledCode>npm install pixi-reactive-tween</StyledCode>
+          <StyledCode>npm install @mcastiello/pixi-reactive-tween</StyledCode>
           <br />
           or
           <br />
-          <StyledCode>pnpm add pixi-reactive-tween</StyledCode>
+          <StyledCode>pnpm add @mcastiello/pixi-reactive-tween</StyledCode>
         </Block>
         You can add as many tween components as you want to each Pixi component. Each of them will define a tween animation, they can have
         different durations, effects and directions; they can also animate different numeric properties of the parent component. Be sure

@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useReducer } from 'react';
-import { PixiCanvas, PixiSprite, PixiRenderTexture, PixiGraphics, Circle, FillStyle, AnimationContext } from 'pixi-reactive';
+import { PixiCanvas, PixiSprite, PixiRenderTexture, PixiGraphics, Circle, FillStyle, AnimationContext } from '@mcastiello/pixi-reactive';
 
 type BallType = {
   color: number;

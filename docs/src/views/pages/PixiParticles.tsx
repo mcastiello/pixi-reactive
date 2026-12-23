@@ -1,7 +1,7 @@
 import { Block } from 'framework7-react';
 import React, { useReducer } from 'react';
-import { PixiCanvas, PixiTilingSprite, PixiSprite } from 'pixi-reactive';
-import { PixiParticles } from 'pixi-reactive-particles';
+import { PixiCanvas, PixiTilingSprite, PixiSprite } from '@mcastiello/pixi-reactive';
+import { PixiParticles } from '@mcastiello/pixi-reactive-particles';
 import CodeViewer from '../CodeViewer';
 import PropsTable, { PropsDefinition, StyledCode } from '../PropsTable';
 import { StyledTitle, StyledIntroduction, StyledSectionTitle, StyledLink } from '../StyledComponents';
@@ -46,11 +46,11 @@ const PixiParticlesDoc: React.FC = () => {
         It accepts the legacy emitter configuration used by the examples.<br />
         This component comes as an external plugin, so, in order to use it, you first need to install it as a dependency:
         <Block>
-          <StyledCode>npm install pixi-reactive-particles</StyledCode>
+          <StyledCode>npm install @mcastiello/pixi-reactive-particles</StyledCode>
           <br />
           or
           <br />
-          <StyledCode>pnpm add pixi-reactive-particles</StyledCode>
+          <StyledCode>pnpm add @mcastiello/pixi-reactive-particles</StyledCode>
         </Block>
         The configuration required by the component can be generated using this online tool:{' '}
         <StyledLink href={'https://pixijs.io/pixi-particles-editor/#pixieDust'} text={'PixiParticleEditor'} external target={'_blank'} />{' '}

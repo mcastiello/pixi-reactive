@@ -1,17 +1,17 @@
-# pixi-reactive-spine
+# @mcastiello/pixi-reactive-spine
 
 Integrate Spine 4.3 animations into Pixi Reactive with the official [Spine runtime for PixiJS 8](https://esotericsoftware.com/spine-pixi).
 
-[![NPM](https://img.shields.io/npm/v/pixi-reactive-spine.svg)](https://www.npmjs.com/package/pixi-reactive-spine)
+[![NPM](https://img.shields.io/npm/v/@mcastiello/pixi-reactive-spine.svg)](https://www.npmjs.com/package/@mcastiello/pixi-reactive-spine)
 
 ## Install
 
 ```bash
-npm install pixi-reactive-spine
+npm install @mcastiello/pixi-reactive-spine
 ```
 or
 ```bash
-pnpm add pixi-reactive-spine
+pnpm add @mcastiello/pixi-reactive-spine
 ```
 
 ## Usage
@@ -19,8 +19,8 @@ pnpm add pixi-reactive-spine
 Pass the names of a skeleton and atlas from `PixiCanvas` to `PixiSpine`. Export both assets using Spine 4.3 and place the atlas images beside the atlas file.
 
 ```tsx
-import { PixiCanvas } from 'pixi-reactive';
-import { PixiSpine } from 'pixi-reactive-spine';
+import { PixiCanvas } from '@mcastiello/pixi-reactive';
+import { PixiSpine } from '@mcastiello/pixi-reactive-spine';
 
 const textures = {
   character: '/spine/character.skel',
@@ -59,7 +59,7 @@ Use `animation`, `trackIndex`, and `loop` to control a single animation. For lay
 
 Use `paused` to stop advancing the clock, or pass a Pixi `ticker` to replace the canvas clock. Entry delays and mix durations are in seconds. A queued entry with `animation: null` mixes back to the setup pose. Animation callbacks receive native `TrackEntry` objects, which Spine can reuse after disposal.
 
-Use `skin` and `skins` to select and layer skins. `attachments` maps slot names to attachment names or `null` to hide the attachment. `bones` maps bone names to positions in skeleton coordinates. To mount Pixi children that follow a native slot, import `PixiSpineSlot` from `pixi-reactive-spine` and nest it under `PixiSpine`.
+Use `skin` and `skins` to select and layer skins. `attachments` maps slot names to attachment names or `null` to hide the attachment. `bones` maps bone names to positions in skeleton coordinates. To mount Pixi children that follow a native slot, import `PixiSpineSlot` from `@mcastiello/pixi-reactive-spine` and nest it under `PixiSpine`.
 
 ```tsx
 <PixiSpine resource="character" atlas="characterAtlas" animation="walk" loop>

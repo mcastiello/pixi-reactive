@@ -1,5 +1,5 @@
 import { Block } from 'framework7-react';
-import { PixiCanvas, PixiTexture, PixiTilingSprite, AnimationContext } from 'pixi-reactive';
+import { PixiCanvas, PixiTexture, PixiTilingSprite, AnimationContext } from '@mcastiello/pixi-reactive';
 import React, { useCallback, useContext, useEffect, useReducer } from 'react';
 import { Pages } from '../../pages';
 import CodeViewer from '../CodeViewer';

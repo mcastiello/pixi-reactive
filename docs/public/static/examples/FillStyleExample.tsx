@@ -1,5 +1,5 @@
 import React from 'react';
-import { FillStyle, PixiCanvas, PixiGraphics, Star } from 'pixi-reactive';
+import { FillStyle, PixiCanvas, PixiGraphics, Star } from '@mcastiello/pixi-reactive';
 
 const FillStyleExample: React.FC = () => {
   return (

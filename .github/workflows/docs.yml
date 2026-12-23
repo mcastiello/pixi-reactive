@@ -27,7 +27,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: pnpm build:docs
       - name: Install Chromium for documentation tests
-        run: pnpm --filter pixi-reactive-docs exec playwright install --with-deps chromium
+        run: pnpm --filter @mcastiello/pixi-reactive-docs exec playwright install --with-deps chromium
       - run: pnpm test:docs
       - uses: actions/upload-pages-artifact@v4
         with:

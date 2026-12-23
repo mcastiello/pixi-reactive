@@ -1,5 +1,5 @@
 import type { PointData } from 'pixi.js';
-import type { PixiContainerProps } from 'pixi-reactive';
+import type { PixiContainerProps } from '@mcastiello/pixi-reactive';
 
 export type ParticleRange = { min: number; max: number };
 export type ParticleEase = ((time: number) => number) | ((time: number, beginning: number, change: number, duration: number) => number) |

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import type { PointerContextType } from 'pixi-reactive';
+import type { PointerContextType } from '@mcastiello/pixi-reactive';
 import { importPixiWithCanvas } from '../../packages/pixi-reactive/test/render';
 
 await importPixiWithCanvas();

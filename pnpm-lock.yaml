@@ -218,6 +218,18 @@ importers:
 
   docs:
     dependencies:
+      '@mcastiello/pixi-reactive':
+        specifier: workspace:*
+        version: link:../packages/pixi-reactive
+      '@mcastiello/pixi-reactive-particles':
+        specifier: workspace:*
+        version: link:../packages/pixi-reactive-particles
+      '@mcastiello/pixi-reactive-spine':
+        specifier: workspace:*
+        version: link:../packages/pixi-reactive-spine
+      '@mcastiello/pixi-reactive-tween':
+        specifier: workspace:*
+        version: link:../packages/pixi-reactive-tween
       framework7:
         specifier: ^5.7.14
         version: 5.7.14
@@ -227,18 +239,6 @@ importers:
       framework7-react:
         specifier: ^5.7.14
         version: 5.7.14
-      pixi-reactive:
-        specifier: workspace:*
-        version: link:../packages/pixi-reactive
-      pixi-reactive-particles:
-        specifier: workspace:*
-        version: link:../packages/pixi-reactive-particles
-      pixi-reactive-spine:
-        specifier: workspace:*
-        version: link:../packages/pixi-reactive-spine
-      pixi-reactive-tween:
-        specifier: workspace:*
-        version: link:../packages/pixi-reactive-tween
       pixi.js:
         specifier: ^8.24.0
         version: 8.24.0
@@ -313,15 +313,15 @@ importers:
 
   packages/pixi-reactive-particles:
     devDependencies:
+      '@mcastiello/pixi-reactive':
+        specifier: workspace:^
+        version: link:../pixi-reactive
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.4
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
-      pixi-reactive:
-        specifier: workspace:^
-        version: link:../pixi-reactive
       pixi.js:
         specifier: ^8.24.0
         version: 8.24.0
@@ -338,15 +338,15 @@ importers:
         specifier: 4.3.15
         version: 4.3.15(pixi.js@8.24.0)
     devDependencies:
+      '@mcastiello/pixi-reactive':
+        specifier: workspace:^
+        version: link:../pixi-reactive
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.4
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
-      pixi-reactive:
-        specifier: workspace:^
-        version: link:../pixi-reactive
       pixi.js:
         specifier: ^8.24.0
         version: 8.24.0
@@ -360,15 +360,15 @@ importers:
         specifier: ^3.15.1
         version: 3.15.1
     devDependencies:
+      '@mcastiello/pixi-reactive':
+        specifier: workspace:^
+        version: link:../pixi-reactive
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.4
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
-      pixi-reactive:
-        specifier: workspace:^
-        version: link:../pixi-reactive
       react:
         specifier: ^19.3.1
         version: 19.3.1

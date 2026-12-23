@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useReducer, useState } from 'react';
-import { PixiCanvas, PixiSprite, ParentContext } from 'pixi-reactive';
+import { PixiCanvas, PixiSprite, ParentContext } from '@mcastiello/pixi-reactive';
 import styled from 'styled-components';
 
 const textures = {

@@ -1,6 +1,6 @@
 import React from 'react';
 import EnumeratorList from '../EnumeratorList';
-import { BlendModes } from 'pixi-reactive';
+import { BlendModes } from '@mcastiello/pixi-reactive';
 
 /** Lists the named values and examples for the BlendModes enum. */
 const BlendModesDoc: React.FC = () => {

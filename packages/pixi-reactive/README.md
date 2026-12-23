@@ -1,27 +1,27 @@
 ![PIXIReactive Logo](../../docs/public/static/assets/pixi-reactive.png)
-# pixi-reactive
+# @mcastiello/pixi-reactive
 > The `PixiReactive` library is a quick way to use all the features provided by [PIXI](http://pixijs.download/release/docs/index.html)
 > inside a [React](https://reactjs.org/) virtual DOM. The ultimate goal is to encapsulate all the PIXI elements inside React Function Components that can be easily added to your project. As a matter of fact, in most use cases, you may never need to instantiate a PIXI object yourself. You won't need to load a renderer or worry about the animation loop, and the page resize. You just need to add a `PixiCanvas` to your component and start coding your game or animation.
 >
 > You will also be able to mix HTML content with PIXI objects... I mean, you may never need it, but it's there...
 
-[![NPM](https://img.shields.io/npm/v/pixi-reactive.svg)](https://www.npmjs.com/package/pixi-reactive) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com)
+[![NPM](https://img.shields.io/npm/v/@mcastiello/pixi-reactive.svg)](https://www.npmjs.com/package/@mcastiello/pixi-reactive) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com)
 
 ## Install
 This library uses `React`, `React DOM`, and `PIXI` as peer dependencies, which basically means that they are required, but they are not automatically imported, so that you can use your own versions and you won't have duplicates among your node modules. So, depending on your favourite package manager, you will need to install the packages as follows:
 ```bash
-npm install react@19 react-dom@19 pixi.js@8 pixi-reactive
+npm install react@19 react-dom@19 pixi.js@8 @mcastiello/pixi-reactive
 ```
 or
 ```bash
-pnpm add react@19 react-dom@19 pixi.js@8 pixi-reactive
+pnpm add react@19 react-dom@19 pixi.js@8 @mcastiello/pixi-reactive
 ```
 
 ## Usage
 
 ```tsx
 import React, { useReducer } from 'react';
-import { PixiCanvas, PixiTilingSprite, PixiSprite } from 'pixi-reactive';
+import { PixiCanvas, PixiTilingSprite, PixiSprite } from '@mcastiello/pixi-reactive';
 
 /**
  * List of textures. It supports image assets or JSON files created with TexturePacker

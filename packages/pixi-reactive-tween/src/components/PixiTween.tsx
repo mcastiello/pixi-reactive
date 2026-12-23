@@ -1,4 +1,4 @@
-import { PropsContext } from 'pixi-reactive';
+import { PropsContext } from '@mcastiello/pixi-reactive';
 import React, { useCallback, useContext, useEffect } from 'react';
 import { useTweenAnimation } from '../hooks/tweenHooks';
 import { TweenContext } from '../contexts/TweenContext';

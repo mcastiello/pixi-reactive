@@ -9,7 +9,7 @@ import {
   RenderingContext,
   TextureContext,
   usePropsContext,
-} from 'pixi-reactive';
+} from '@mcastiello/pixi-reactive';
 import type { PixiSpineProps } from '../props';
 import { readSpineData, resolveSpineAsset } from '../spineAssets';
 import { SpineContext } from '../spineContext';

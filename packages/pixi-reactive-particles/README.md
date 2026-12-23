@@ -1,18 +1,18 @@
-# pixi-reactive-particles
+# @mcastiello/pixi-reactive-particles
 
 > Integrate support for Particle Effects into the pixi-reactive library.
 > You can find more details on the [online documentation](https://mcastiello.github.io/pixi-reactive/#/index/components/pixiparticles/)
 
-[![NPM](https://img.shields.io/npm/v/pixi-reactive-particles.svg)](https://www.npmjs.com/package/pixi-reactive-particles)
+[![NPM](https://img.shields.io/npm/v/@mcastiello/pixi-reactive-particles.svg)](https://www.npmjs.com/package/@mcastiello/pixi-reactive-particles)
 
 ## Install
 
 ```bash
-npm install pixi-reactive-particles
+npm install @mcastiello/pixi-reactive-particles
 ```
 or
 ```bash
-pnpm add pixi-reactive-particles
+pnpm add @mcastiello/pixi-reactive-particles
 ```
 
 ## Usage
@@ -21,8 +21,8 @@ pnpm add pixi-reactive-particles
 
 ```tsx
 import React, { useReducer } from 'react';
-import { PixiCanvas, PixiTilingSprite, PixiSprite } from 'pixi-reactive';
-import { PixiParticles } from 'pixi-reactive-particles';
+import { PixiCanvas, PixiTilingSprite, PixiSprite } from '@mcastiello/pixi-reactive';
+import { PixiParticles } from '@mcastiello/pixi-reactive-particles';
 import ThrusterConfig from './thruster.json';
 
 const textures = {

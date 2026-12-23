@@ -1,6 +1,6 @@
 {
   "name": "@mcastiello/pixi-reactive-spine",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Integrate support for Spine Runtime into the pixi-reactive library",
   "author": "mcastiello",
   "license": "MIT",

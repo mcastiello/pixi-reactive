@@ -1,6 +1,6 @@
 {
   "name": "@mcastiello/pixi-reactive-tween",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Add support for tween animations to the pixi-reactive library",
   "author": "mcastiello",
   "license": "MIT",

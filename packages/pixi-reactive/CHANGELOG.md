@@ -1,5 +1,11 @@
 # @mcastiello/pixi-reactive
 
+## 2.0.1
+
+### Patch Changes
+
+- 928b258: Publish Pixi Reactive and its add-ons under the `@mcastiello` npm scope. Update dependencies and imports to use the scoped package names.
+
 ## 2.0.0
 
 ### Major Changes

@@ -418,152 +418,68 @@ export const useTextureContext = (
   return context;
 };
 
-/** Identifies native events that carry a list of touches. */
-const isTouchEvent = (event: Event): event is TouchEvent => {
-  return !!(event as TouchEvent)?.touches;
-};
-/** Identifies native events handled by the mouse and pointer coordinate path. */
-const isMouseEvent = (event: Event): event is MouseEvent => {
-  return !isTouchEvent(event);
-};
+type CanvasPointerEvent = SyntheticEvent<Element, MouseEvent | TouchEvent>;
+
+/** Applies pointer updates while preserving state identity when nothing has changed. */
+function reducePointerContext(state: PointerContextType, action: PointerContextAction): PointerContextType {
+  switch (action.type) {
+    case PointerContextActionType.EndOver:
+      return state.over ? { ...state, over: false } : state;
+    case PointerContextActionType.StartInteraction:
+      return state.selected ? state : { ...state, selected: true };
+    case PointerContextActionType.EndInteraction:
+      return state.selected ? { ...state, selected: false } : state;
+    case PointerContextActionType.UpdatePosition:
+      return state.over && state.x === action.x && state.y === action.y
+        ? state
+        : { ...state, x: action.x, y: action.y, over: true };
+  }
+}
 
 /**
- * Tracks pointer selection, hover, and the most recent canvas-relative position.
- * @param retina - Whether to scale stored pointer coordinates to match a doubled canvas resolution.
- * @param width - Canvas width used to test touch bounds.
- * @param height - Canvas height used to test touch bounds.
+ * Tracks pointer selection, hover, and the most recent position in canvas backing pixels.
+ * @param canvas - Canvas whose displayed bounds and backing size define the coordinate space.
  * @returns Pointer state and handlers for the canvas capture events.
  */
-export const usePointerContext = (retina: boolean, width: number, height: number) => {
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  /** Applies canvas pointer actions and reuses the current state when the action has no visible effect. */
-  const reducer = useCallback((state: PointerContextType, action: PointerContextAction): PointerContextType => {
-    switch (action.type) {
-      case PointerContextActionType.StartOver:
-        if (!state.over) {
-          return { ...state, over: true };
-        } else {
-          return state;
-        }
-      case PointerContextActionType.EndOver:
-        if (state.over) {
-          return { ...state, over: false };
-        } else {
-          return state;
-        }
-      case PointerContextActionType.StartInteraction:
-        if (!state.selected) {
-          return { ...state, selected: true };
-        } else {
-          return state;
-        }
-      case PointerContextActionType.EndInteraction:
-        if (state.selected) {
-          return { ...state, selected: false };
-        } else {
-          return state;
-        }
-      case PointerContextActionType.UpdatePosition:
-        if (state.over && action.x && action.y && (action.x !== state.x || action.y !== state.y)) {
-          return { ...state, x: action.x, y: action.y, over: true };
-        } else {
-          return state;
-        }
+export const usePointerContext = (canvas: HTMLCanvasElement | null) => {
+  const [pointerContext, update] = useReducer(reducePointerContext, { x: 0, y: 0, over: false, selected: false });
+
+  /** Maps a viewport point to the canvas and reports whether it is inside the displayed bounds. */
+  const updatePosition = useCallback(({ nativeEvent }: CanvasPointerEvent) => {
+    const point = 'touches' in nativeEvent ? nativeEvent.touches[0] ?? nativeEvent.changedTouches[0] : nativeEvent;
+    if (!canvas || !point) return false;
+
+    // The canvas rectangle and client coordinates both use the viewport origin.
+    // The backing-to-display ratio accounts for retina and CSS scaling.
+    const { left, top, width, height } = canvas.getBoundingClientRect();
+    const x = point.clientX - left;
+    const y = point.clientY - top;
+    if (x >= 0 && x < width && y >= 0 && y < height) {
+      update({ type: PointerContextActionType.UpdatePosition, x: x * canvas.width / width, y: y * canvas.height / height });
+      return true;
     }
-  }, []);
-  const [pointerContext, update] = useReducer(reducer, { x: 0, y: 0, over: false, selected: false });
-  /** Scales a canvas-relative position for retina mode before dispatching it to the pointer state. */
-  const triggerUpdatePosition = useCallback(
-    (x: number, y: number) => {
-      const multiplier = retina ? 2 : 1;
-      update({ type: PointerContextActionType.UpdatePosition, x: x * multiplier, y: y * multiplier });
-    },
-    [retina]
-  );
-  /** Translates an event relative to its immediate target into coordinates relative to the canvas handler. */
-  const updateMousePosition = useCallback(
-    (event: MouseEvent) => {
-      let offsetX = 0;
-      let offsetY = 0;
-      const { offsetX: x, offsetY: y, target, currentTarget } = event;
-      if (target && currentTarget && target !== currentTarget) {
-        const source = (target as HTMLElement).getBoundingClientRect();
-        const container = (currentTarget as HTMLElement).getBoundingClientRect();
 
-        offsetX = source.x - container.x;
-        offsetY = source.y - container.y;
-      }
+    update({ type: PointerContextActionType.EndOver });
+    return false;
+  }, [canvas]);
 
-      triggerUpdatePosition(x + offsetX, y + offsetY);
-
-      return {
-        x: x + offsetX,
-        y: y + offsetY
-      };
-    },
-    [triggerUpdatePosition]
-  );
-  /** Tracks the first live or changed touch, updates whether it is within the canvas bounds, and returns its canvas-relative coordinates. */
-  const updateTouchPosition = useCallback(
-    (event: TouchEvent) => {
-      const touch = event.touches.length > 0 ? event.touches[0] : event.changedTouches[0];
-      if (touch) {
-        const { clientX, clientY } = touch;
-        const x = clientX - offset.x;
-        const y = clientY - offset.y;
-
-        if (x >= 0 && x < width && y >= 0 && y < height) {
-          update({ type: PointerContextActionType.StartOver });
-          triggerUpdatePosition(x, y);
-        } else {
-          update({ type: PointerContextActionType.EndOver });
-        }
-
-        return { x, y };
-      }
-      return null;
-    },
-    [offset, width, height, triggerUpdatePosition]
-  );
-  /** Routes the native event to the touch or mouse coordinate handler. */
-  const updatePosition = useCallback(
-    (event: SyntheticEvent) => {
-      if (isTouchEvent(event.nativeEvent)) {
-        return updateTouchPosition(event.nativeEvent);
-      } else if (isMouseEvent(event.nativeEvent)) {
-        return updateMousePosition(event.nativeEvent);
-      }
-      return null;
-    },
-    [updateMousePosition, updateTouchPosition]
-  );
-  /** Records the target origin, updates the position, and marks the pointer as selected. */
-  const pointerStart = useCallback(
-    (event: SyntheticEvent) => {
-      const { x, y } = (event.nativeEvent.target as HTMLCanvasElement).getBoundingClientRect();
-      setOffset({ x, y });
-      updatePosition(event);
-
+  /** Starts selection when the pointer is pressed inside the canvas. */
+  const pointerStart = useCallback((event: CanvasPointerEvent) => {
+    if (updatePosition(event)) {
       update({ type: PointerContextActionType.StartInteraction });
-    },
-    [updatePosition]
-  );
-  /** Records the final pointer position and clears selection. */
-  const pointerEnd = useCallback(
-    (event: SyntheticEvent) => {
-      updatePosition(event);
+    }
+  }, [updatePosition]);
 
-      update({ type: PointerContextActionType.EndInteraction });
-    },
-    [updatePosition]
-  );
+  /** Records the final in-bounds point, if any, and clears selection. */
+  const pointerEnd = useCallback((event: CanvasPointerEvent) => {
+    updatePosition(event);
+    update({ type: PointerContextActionType.EndInteraction });
+  }, [updatePosition]);
 
-  /** Marks the pointer as being over the canvas. */
-  const pointerOver = useCallback(() => update({ type: PointerContextActionType.StartOver }), []);
-  /** Clears the pointer's canvas hover state. */
+  /** Clears the pointer's hover state when it leaves the scene or is canceled. */
   const pointerCancel = useCallback(() => update({ type: PointerContextActionType.EndOver }), []);
 
-  return { pointerContext, updatePosition, pointerStart, pointerOver, pointerEnd, pointerCancel };
+  return { pointerContext, updatePosition, pointerStart, pointerEnd, pointerCancel };
 };
 
 /** Tracks the optional shape texture and exposes its matrix only while a texture is present. */

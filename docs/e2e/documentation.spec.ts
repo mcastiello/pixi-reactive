@@ -76,6 +76,41 @@ test('loads published example source and navigates to its reference', async ({ p
   await expect(page.getByText('Event Callbacks', { exact: true })).toBeVisible();
 });
 
+/** Checks pointer coordinates when the visible canvas and the event target have different origins. */
+test('positions the spaceship at canvas-local coordinates through an HTML overlay', async ({ page }) => {
+  const route = await getComponentUrl(Pages.PointerContext);
+  await page.goto(`./#${route}`, { waitUntil: 'networkidle' });
+  const canvas = page.locator('.view-main .pixi-root canvas');
+  await canvas.scrollIntoViewIfNeeded();
+  const bounds = await canvas.boundingBox();
+  if (!bounds) throw new Error('The pointer demo canvas was not visible.');
+
+  const position = { x: bounds.x + 60, y: bounds.y + 120 };
+  const clip = { x: position.x - 8, y: position.y - 8, width: 16, height: 16 };
+  /** Samples the area where the ship should align with the pointer. */
+  const sample = () => page.screenshot({ clip });
+  const parked = await sample();
+
+  await page.mouse.move(position.x, position.y);
+  await expect.poll(/** Waits for the ship to enter the sampled canvas area. */ async () => (await sample()).equals(parked)).toBe(false);
+  const hovered = await sample();
+
+  await page.mouse.move(0, 0);
+  await expect.poll(/** Waits for the ship to return to the center of the canvas. */ async () => (await sample()).equals(parked)).toBe(true);
+
+  await canvas.evaluate(/** Adds a transparent nested target with a different origin from the canvas. */ (element) => {
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position: absolute; left: 36px; top: 96px; width: 48px; height: 48px; z-index: 1;';
+    const target = document.createElement('span');
+    target.dataset.testid = 'pointer-overlay-target';
+    target.style.cssText = 'position: absolute; inset: 12px;';
+    overlay.append(target);
+    element.closest('.pixi-root')?.append(overlay);
+  });
+  await page.getByTestId('pointer-overlay-target').hover();
+  await expect.poll(/** Verifies that changing the event target leaves the rendered coordinates unchanged. */ async () => (await sample()).equals(hovered)).toBe(true);
+});
+
 /** Checks the interactive sprite starts moving and comes to rest after a second click. */
 test('starts and stops the spaceship engine when the sprite is clicked', async ({ page }) => {
   const errors: string[] = [];

@@ -52,10 +52,10 @@ const PointerContextDoc: React.FC = () => {
     <>
       <StyledTitle>PointerContext</StyledTitle>
       <StyledIntroduction>
-        This context will provide you with the <StyledCode>x</StyledCode> and <StyledCode>y</StyledCode> coordinates of the pointer relative
-        to the <ComponentLink page={Pages.PixiCanvas} />. The <StyledCode>over</StyledCode> flag will tell you if the pointer is over the
-        canvas or if a touch action has started over the canvas, while the <StyledCode>over</StyledCode> flag will be updated whenever an
-        interaction (click/touch) start or finish.
+        This context reports the pointer's <StyledCode>x</StyledCode> and <StyledCode>y</StyledCode> in canvas pixels, measured from the
+        top-left corner of the <ComponentLink page={Pages.PixiCanvas} />. The coordinates match Pixi positions, including when retina
+        mode or CSS scaling is used. The <StyledCode>over</StyledCode> flag indicates whether the pointer or touch is inside the canvas, and
+        <StyledCode>selected</StyledCode> indicates an active press.
         <br />
         Try to move the mouse or touch and drag over the canvas below:
       </StyledIntroduction>

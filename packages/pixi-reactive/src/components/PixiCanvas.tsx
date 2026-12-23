@@ -81,11 +81,7 @@ const PixiCanvas: React.FC<React.PropsWithChildren<PixiCanvasProps>> = ({
 
   const { setSpeed } = speedContext;
 
-  const { pointerContext, pointerStart, pointerEnd, pointerCancel, pointerOver, updatePosition } = usePointerContext(
-    retina,
-    renderingContext.width,
-    renderingContext.height
-  );
+  const { pointerContext, pointerStart, pointerEnd, pointerCancel, updatePosition } = usePointerContext(canvas);
 
   const [parentContext, setParentContext] = useState<ParentContextType<PIXI.Container>>({
     ...genericParentContext,
@@ -195,8 +191,8 @@ const PixiCanvas: React.FC<React.PropsWithChildren<PixiCanvasProps>> = ({
                       onPointerCancelCapture={pointerCancel}
                       onPointerDownCapture={pointerStart}
                       onPointerMoveCapture={updatePosition}
-                      onPointerOutCapture={pointerCancel}
-                      onPointerOverCapture={pointerOver}
+                      onPointerLeave={pointerCancel}
+                      onPointerOverCapture={updatePosition}
                       onPointerUpCapture={pointerEnd}
                       onMouseMove={onMouseMove}
                       onMouseDown={onMouseDown}

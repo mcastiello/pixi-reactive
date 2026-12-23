@@ -292,10 +292,12 @@ describe('animation and input', /** Groups tests for animation and input. */ () 
   });
 
   it('tracks pointer hover, movement, and selection at retina resolution', /** Checks that the implementation tracks pointer hover, movement, and selection at retina resolution. */ () => {
-    const pointer = renderHook(/** Mounts pointer tracking at retina resolution. */ () => usePointerContext(true, 200, 200), undefined);
-    const target = document.createElement('canvas');
-    const event = { nativeEvent: { target, currentTarget: target, offsetX: 12, offsetY: 3 } } as unknown as React.SyntheticEvent;
-    act(/** Simulates the pointer entering the canvas. */ () => pointer.current.pointerOver());
+    const canvas = document.createElement('canvas');
+    canvas.width = 400;
+    canvas.height = 400;
+    vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue(new DOMRect(70, 20, 200, 200));
+    const pointer = renderHook(/** Mounts pointer tracking at retina resolution. */ () => usePointerContext(canvas), undefined);
+    const event = { nativeEvent: new MouseEvent('pointerdown', { clientX: 82, clientY: 23 }) } as React.SyntheticEvent<Element, MouseEvent>;
     act(/** Simulates pressing the pointer over the canvas. */ () => pointer.current.pointerStart(event));
     expect(pointer.current.pointerContext).toEqual({ x: 24, y: 6, selected: true, over: true });
     act(/** Simulates releasing the selected pointer. */ () => pointer.current.pointerEnd(event));
@@ -305,23 +307,26 @@ describe('animation and input', /** Groups tests for animation and input. */ () 
 });
 
 describe('edge input and fallback contexts', /** Groups tests for edge input and fallback contexts. */ () => {
-  it('uses the child element offset for mouse events bubbled through a canvas', /** Checks that the implementation uses the child element offset for mouse events bubbled through a canvas. */ () => {
-    const pointer = renderHook(/** Mounts pointer tracking for a standard-resolution canvas. */ () => usePointerContext(false, 50, 30), undefined);
-    const target = document.createElement('span');
-    const currentTarget = document.createElement('div');
-    vi.spyOn(target, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 20, 10, 10));
-    vi.spyOn(currentTarget, 'getBoundingClientRect').mockReturnValue(new DOMRect(5, 6, 40, 30));
-    const event = { nativeEvent: { target, currentTarget, offsetX: 2, offsetY: 3 } } as unknown as React.SyntheticEvent;
+  it('uses the displayed canvas bounds for mouse movement and selection', /** Checks scaled coordinates, outside presses, and idempotent transitions. */ () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 50;
+    canvas.height = 30;
+    vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue(new DOMRect(5, 6, 40, 30));
+    const pointer = renderHook(/** Mounts pointer tracking for a CSS-scaled canvas. */ () => usePointerContext(canvas), undefined);
 
-    act(/** Sends a move event before the pointer has entered. */ () => pointer.current.updatePosition(event));
-    expect(pointer.current.pointerContext).toMatchObject({ x: 0, y: 0, over: false });
-    act(/** Repeats enter and press actions to check idempotent transitions. */ () => {
-      pointer.current.pointerOver();
-      pointer.current.pointerOver();
+    /** Creates a captured pointer event at the given viewport position. */
+    const eventAt = (clientX: number, clientY: number) => ({
+      nativeEvent: new MouseEvent('pointermove', { clientX, clientY }),
+    }) as React.SyntheticEvent<Element, MouseEvent>;
+    const event = eventAt(13, 23);
+
+    act(/** Presses just outside the canvas on its right edge. */ () => pointer.current.pointerStart(eventAt(45, 23)));
+    expect(pointer.current.pointerContext).toEqual({ x: 0, y: 0, over: false, selected: false });
+    act(/** Repeats the press to check that selection is idempotent. */ () => {
       pointer.current.pointerStart(event);
       pointer.current.pointerStart(event);
     });
-    expect(pointer.current.pointerContext).toEqual({ x: 7, y: 17, over: true, selected: true });
+    expect(pointer.current.pointerContext).toEqual({ x: 10, y: 17, over: true, selected: true });
     const first = pointer.current.pointerContext;
     act(/** Sends an unchanged position to check state identity. */ () => pointer.current.updatePosition(event));
     expect(pointer.current.pointerContext).toBe(first);
@@ -331,33 +336,36 @@ describe('edge input and fallback contexts', /** Groups tests for edge input and
       pointer.current.pointerCancel();
       pointer.current.pointerCancel();
     });
-    expect(pointer.current.pointerContext).toEqual({ x: 7, y: 17, over: false, selected: false });
+    expect(pointer.current.pointerContext).toEqual({ x: 10, y: 17, over: false, selected: false });
   });
 
-  it('tracks a touch relative to the canvas and clears hover when it leaves the area', /** Checks that the implementation tracks a touch relative to the canvas and clears hover when it leaves the area. */ () => {
-    const pointer = renderHook(/** Mounts the pointer hook with a bounded touch area. */ () => usePointerContext(false, 50, 30), undefined);
-    const target = document.createElement('canvas');
-    vi.spyOn(target, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 5, 50, 30));
+  it('tracks a touch from its first point and reads live canvas bounds after scrolling', /** Checks touch selection, retina scaling, bounds, and a release at the origin. */ () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 100;
+    canvas.height = 60;
+    const bounds = vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue(new DOMRect(110, 90, 50, 30));
+    const pointer = renderHook(/** Mounts the pointer hook against an offset canvas. */ () => usePointerContext(canvas), undefined);
     /** Builds a touch event with coordinates and release state for the pointer hook fixture. */
     const touch = (clientX: number, clientY: number, ended = false) => ({
       nativeEvent: {
-        target,
         touches: ended ? [] : [{ clientX, clientY }],
         changedTouches: [{ clientX, clientY }],
       },
-    }) as unknown as React.SyntheticEvent;
+    }) as unknown as React.SyntheticEvent<Element, TouchEvent>;
 
-    act(/** Starts a touch over the target. */ () => pointer.current.pointerStart(touch(12, 8)));
-    act(/** Moves the touch to a new point within the target. */ () => pointer.current.updatePosition(touch(15, 11)));
-    expect(pointer.current.pointerContext).toEqual({ x: 5, y: 6, over: true, selected: true });
-    act(/** Moves the touch beyond the target width. */ () => pointer.current.updatePosition(touch(70, 11)));
-    expect(pointer.current.pointerContext).toMatchObject({ over: false, selected: true });
-    act(/** Moves the touch above the target origin. */ () => pointer.current.updatePosition(touch(20, 2)));
+    act(/** Starts a touch over the offset canvas. */ () => pointer.current.pointerStart(touch(112, 93)));
+    expect(pointer.current.pointerContext).toEqual({ x: 4, y: 6, over: true, selected: true });
+    bounds.mockReturnValue(new DOMRect(60, 40, 50, 30));
+    act(/** Moves the touch after the canvas has moved in the viewport. */ () => pointer.current.updatePosition(touch(65, 46)));
+    expect(pointer.current.pointerContext).toEqual({ x: 10, y: 12, over: true, selected: true });
+    act(/** Moves the touch beyond the displayed width. */ () => pointer.current.updatePosition(touch(110, 46)));
+    expect(pointer.current.pointerContext).toEqual({ x: 10, y: 12, over: false, selected: true });
+    act(/** Moves the touch above the canvas. */ () => pointer.current.updatePosition(touch(65, 39)));
     expect(pointer.current.pointerContext.over).toBe(false);
-    act(/** Ends the interaction using the changed touch coordinates. */ () => pointer.current.pointerEnd(touch(17, 15, true)));
-    expect(pointer.current.pointerContext).toEqual({ x: 7, y: 10, over: true, selected: false });
-    const noTouches = { nativeEvent: { touches: [], changedTouches: [] } } as unknown as React.SyntheticEvent;
-    expect(pointer.current.updatePosition(noTouches)).toBeNull();
+    act(/** Ends at the canvas origin using the changed touch coordinates. */ () => pointer.current.pointerEnd(touch(60, 40, true)));
+    expect(pointer.current.pointerContext).toEqual({ x: 0, y: 0, over: true, selected: false });
+    const noTouches = { nativeEvent: { touches: [], changedTouches: [] } } as unknown as React.SyntheticEvent<Element, TouchEvent>;
+    expect(pointer.current.updatePosition(noTouches)).toBe(false);
   });
 
   it('honors explicit negative and positive keyboard modifiers', /** Checks that the implementation honors explicit negative and positive keyboard modifiers. */ () => {

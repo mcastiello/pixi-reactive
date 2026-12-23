@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineStyle, PixiCanvas, PixiGraphics, Arc } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, Arc } from '@mcastiello/pixi-reactive';
 
 const ArcExample: React.FC = () => {
   return (

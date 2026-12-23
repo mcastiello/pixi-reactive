@@ -1,6 +1,6 @@
 import { Block } from 'framework7-react';
-import { PixiCanvas, PixiSprite, PixiTilingSprite, RenderingContext } from 'pixi-reactive';
-import { useTweenAnimation } from 'pixi-reactive-tween';
+import { PixiCanvas, PixiSprite, PixiTilingSprite, RenderingContext } from '@mcastiello/pixi-reactive';
+import { useTweenAnimation } from '@mcastiello/pixi-reactive-tween';
 import React, { useContext, useEffect } from 'react';
 import { Pages } from '../../pages';
 import CodeViewer from '../CodeViewer';
@@ -58,14 +58,14 @@ const UseTweenAnimationDoc: React.FC = () => {
     <>
       <StyledTitle>useTweenAnimation</StyledTitle>
       <StyledIntroduction>
-        This hook is part of the <StyledCode>pixi-reactive-tween</StyledCode> and will generate a tween animation. It can be installed as
+        This hook is part of the <StyledCode>@mcastiello/pixi-reactive-tween</StyledCode> and will generate a tween animation. It can be installed as
         follow:
         <Block>
-          <StyledCode>npm install pixi-reactive-tween</StyledCode>
+          <StyledCode>npm install @mcastiello/pixi-reactive-tween</StyledCode>
           <br />
           or
           <br />
-          <StyledCode>pnpm add pixi-reactive-tween</StyledCode>
+          <StyledCode>pnpm add @mcastiello/pixi-reactive-tween</StyledCode>
         </Block>
         It will return a reference to the type used by the <ComponentLink page={Pages.TweenContext} />.
       </StyledIntroduction>

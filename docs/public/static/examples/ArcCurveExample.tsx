@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineStyle, PixiCanvas, PixiGraphics, ArcCurve } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, ArcCurve } from '@mcastiello/pixi-reactive';
 
 const ArcCurveExample: React.FC = () => {
   return (

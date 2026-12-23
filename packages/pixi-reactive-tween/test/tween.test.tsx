@@ -6,7 +6,7 @@ import { act, importPixiWithCanvas, render, renderHook } from '../../pixi-reacti
 import type { TweenEvent as TweenAnimationEvent } from '../src/types';
 
 await importPixiWithCanvas();
-const { AnimationContext, PropsContext } = await import('pixi-reactive');
+const { AnimationContext, PropsContext } = await import('@mcastiello/pixi-reactive');
 const { Easing, PixiTween, TweenContext, TweenDirection, TweenEvent, TweenState, useTweenAnimation } = await import('../src');
 
 /** Supplies a canvas frame with deterministic timing to the test element. */

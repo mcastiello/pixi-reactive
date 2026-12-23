@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Easing, PixiTween, TweenState } from 'pixi-reactive-tween';
-import { Rectangle, FillStyle, PixiCanvas, PixiGraphics, PixiRenderTexture, PixiSprite, ColorMatrixFilter, HueEffect } from 'pixi-reactive';
+import { Easing, PixiTween, TweenState } from '@mcastiello/pixi-reactive-tween';
+import { Rectangle, FillStyle, PixiCanvas, PixiGraphics, PixiRenderTexture, PixiSprite, ColorMatrixFilter, HueEffect } from '@mcastiello/pixi-reactive';
 
 const PixiTweenExample: React.FC = () => {
   const [size, setSize] = useState({ width: 0, height: 0 });

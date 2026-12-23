@@ -6,7 +6,7 @@ import {
   usePropsContext,
   PropsContext,
   RenderingContext
-} from 'pixi-reactive';
+} from '@mcastiello/pixi-reactive';
 import React, { type PropsWithChildren, useContext, useEffect, useMemo, useState } from 'react';
 import * as PIXI from 'pixi.js';
 import { ParticleEmitter } from '../ParticleEmitter';

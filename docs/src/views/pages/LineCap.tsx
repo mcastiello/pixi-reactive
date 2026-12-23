@@ -1,6 +1,6 @@
 import React from 'react';
 import EnumeratorList from '../EnumeratorList';
-import { LineCap } from 'pixi-reactive';
+import { LineCap } from '@mcastiello/pixi-reactive';
 
 /** Lists the named values and examples for the LineCap enum. */
 const LineCapDoc: React.FC = () => {

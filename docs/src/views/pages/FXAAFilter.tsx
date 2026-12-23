@@ -1,5 +1,5 @@
 import { Block, Toggle } from 'framework7-react';
-import { PixiCanvas, PixiSprite, PixiTilingSprite, FXAAFilter } from 'pixi-reactive';
+import { PixiCanvas, PixiSprite, PixiTilingSprite, FXAAFilter } from '@mcastiello/pixi-reactive';
 import React, { useCallback, useReducer, useState } from 'react';
 import { filterProps } from './Filters';
 import CodeViewer from '../CodeViewer';

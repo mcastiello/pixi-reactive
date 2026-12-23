@@ -1,5 +1,5 @@
 import { Block } from 'framework7-react';
-import { PixiCanvas, PixiSprite, ParentContext } from 'pixi-reactive';
+import { PixiCanvas, PixiSprite, ParentContext } from '@mcastiello/pixi-reactive';
 import React, { useCallback, useContext, useReducer, useState } from 'react';
 import styled from 'styled-components';
 import { Pages } from '../../pages';

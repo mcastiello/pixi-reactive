@@ -30,14 +30,14 @@ const TweenContextDoc: React.FC = () => {
     <>
       <StyledTitle>TweenContext</StyledTitle>
       <StyledIntroduction>
-        This context is part of the <StyledCode>pixi-reactive-tween</StyledCode> and will store the state of the current of the animation
+        This context is part of the <StyledCode>@mcastiello/pixi-reactive-tween</StyledCode> and will store the state of the current of the animation
         and all the controls to handle the animation. It can be installed as follow:
         <Block>
-          <StyledCode>npm install pixi-reactive-tween</StyledCode>
+          <StyledCode>npm install @mcastiello/pixi-reactive-tween</StyledCode>
           <br />
           or
           <br />
-          <StyledCode>pnpm add pixi-reactive-tween</StyledCode>
+          <StyledCode>pnpm add @mcastiello/pixi-reactive-tween</StyledCode>
         </Block>
         The context has 2 properties, the first is the <StyledCode>state</StyledCode>, it can be a number or an object with all numeric
         properties. Those values will get updated during the animation.

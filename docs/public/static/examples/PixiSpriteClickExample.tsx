@@ -1,6 +1,6 @@
 import React, { useCallback, useReducer } from 'react';
-import { PixiCanvas, PixiSprite, PixiTexture, PixiTilingSprite } from 'pixi-reactive';
-import { PixiParticles } from 'pixi-reactive-particles';
+import { PixiCanvas, PixiSprite, PixiTexture, PixiTilingSprite } from '@mcastiello/pixi-reactive';
+import { PixiParticles } from '@mcastiello/pixi-reactive-particles';
 import ThrusterConfig from './thruster.json';
 
 const textures = {

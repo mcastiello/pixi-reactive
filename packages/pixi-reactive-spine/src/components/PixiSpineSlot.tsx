@@ -1,5 +1,5 @@
 import { Container } from 'pixi.js';
-import { AnimationContext, ParentContext, RenderingContext } from 'pixi-reactive';
+import { AnimationContext, ParentContext, RenderingContext } from '@mcastiello/pixi-reactive';
 import { type PropsWithChildren, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { PixiSpineSlotProps } from '../props';
 import { useSpine } from '../spineContext';

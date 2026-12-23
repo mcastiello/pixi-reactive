@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineStyle, PixiCanvas, PixiGraphics, Rectangle, CornerStyle } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, Rectangle } from '@mcastiello/pixi-reactive';
 
 const RectangleExample: React.FC = () => {
   return (

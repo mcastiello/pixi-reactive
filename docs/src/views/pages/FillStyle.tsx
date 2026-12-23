@@ -1,5 +1,5 @@
 import { Block } from 'framework7-react';
-import { FillStyle, PixiCanvas, PixiGraphics, Star } from 'pixi-reactive';
+import { FillStyle, PixiCanvas, PixiGraphics, Star } from '@mcastiello/pixi-reactive';
 import React from 'react';
 import { Pages } from '../../pages';
 import CodeViewer from '../CodeViewer';

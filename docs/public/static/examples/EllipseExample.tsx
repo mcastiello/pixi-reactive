@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineStyle, PixiCanvas, PixiGraphics, Ellipse } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, Ellipse } from '@mcastiello/pixi-reactive';
 
 const EllipseExample: React.FC = () => {
   return (

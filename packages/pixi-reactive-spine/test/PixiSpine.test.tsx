@@ -12,7 +12,7 @@ const {
   SpineDebugRenderer, SpineTexture, TextureAtlas,
 } = await import('@esotericsoftware/spine-pixi-v8');
 const loadPackage = createRequire(import.meta.url);
-const { AnimationContext, ParentContext, PixiContainer, RenderingContext, TextureContext } = await import('pixi-reactive');
+const { AnimationContext, ParentContext, PixiContainer, RenderingContext, TextureContext } = await import('@mcastiello/pixi-reactive');
 const { default: PixiSpine } = await import('../src/components/PixiSpine');
 
 /** Builds a minimal Spine skeleton with a track and two skins for runtime tests. */
@@ -78,7 +78,7 @@ function makeScene(stage: Container, resources: Record<string, unknown> = {}) {
 }
 
 it('preserves externally parsed textured attachments in the shipped CommonJS runtime', /** Checks both native class identity and actual attachment bounds. */ () => {
-  const commonJSCore = loadPackage('pixi-reactive') as typeof import('pixi-reactive');
+  const commonJSCore = loadPackage('@mcastiello/pixi-reactive') as typeof import('@mcastiello/pixi-reactive');
   const commonJSPixi = loadPackage('pixi.js') as typeof import('pixi.js');
   const { PixiSpine: packaged } = loadPackage('../dist/index.js') as typeof import('../src');
   const PackagedSpine = packaged;

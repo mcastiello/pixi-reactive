@@ -1,5 +1,5 @@
 import { Block, Toggle } from 'framework7-react';
-import { PixiCanvas, PixiSprite, PixiTilingSprite, ColorMatrixFilter, VintageEffect } from 'pixi-reactive';
+import { PixiCanvas, PixiSprite, PixiTilingSprite, ColorMatrixFilter, VintageEffect } from '@mcastiello/pixi-reactive';
 import React, { useCallback, useReducer, useState } from 'react';
 import { effectProps } from './Effects';
 import CodeViewer from '../CodeViewer';

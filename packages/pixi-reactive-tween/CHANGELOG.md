@@ -1,4 +1,4 @@
-# pixi-reactive-tween
+# @mcastiello/pixi-reactive-tween
 
 ## 0.2.0
 

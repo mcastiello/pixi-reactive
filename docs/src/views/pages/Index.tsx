@@ -28,15 +28,13 @@ const Index: React.FC = () => {
       </StyledIntroduction>
       <StyledSectionTitle>Installation</StyledSectionTitle>
       <StyledIntroduction>
-        This library uses both <StyledCode>React</StyledCode> and <StyledCode>PIXI</StyledCode> as peer dependencies, which basically means
-        that they are required, but they are not automatically imported, so that you can use your own versions and you won't have duplicates
-        among your node modules. So, depending on your favourite package manager, you will need to install all the 3 libraries as follows:{' '}
+        Install <StyledCode>@mcastiello/pixi-reactive</StyledCode> with React 19, React DOM 19, and PixiJS 8.
         <Block>
-          <StyledCode>npm install react pixi.js pixi-reactive</StyledCode>
+          <StyledCode>npm install react@19 react-dom@19 pixi.js@8 @mcastiello/pixi-reactive</StyledCode>
           <br />
           or
           <br />
-          <StyledCode>pnpm add react pixi.js pixi-reactive</StyledCode>
+          <StyledCode>pnpm add react@19 react-dom@19 pixi.js@8 @mcastiello/pixi-reactive</StyledCode>
         </Block>
         Or you can fork and build your own version from{' '}
         <StyledLink href={'https://github.com/mcastiello/pixi-reactive'} text={'GitHub'} external target={'_blank'} />.

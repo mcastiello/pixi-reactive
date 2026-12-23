@@ -1,6 +1,6 @@
 import React from 'react';
 import EnumeratorList from '../EnumeratorList';
-import { LineJoin } from 'pixi-reactive';
+import { LineJoin } from '@mcastiello/pixi-reactive';
 
 /** Lists the named values and examples for the LineJoin enum. */
 const LineJoinDoc: React.FC = () => {

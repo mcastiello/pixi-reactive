@@ -1,5 +1,5 @@
 import React from 'react';
-import { PixiCanvas, PixiTexture, PixiSprite } from 'pixi-reactive';
+import { PixiCanvas, PixiTexture, PixiSprite } from '@mcastiello/pixi-reactive';
 
 const PixiTextureExample: React.FC = () => {
   return (

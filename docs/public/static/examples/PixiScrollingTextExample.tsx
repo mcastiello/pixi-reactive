@@ -1,5 +1,5 @@
 import React, { useCallback, useReducer } from 'react';
-import { PixiCanvas, PixiText, TextStyle, PixiTilingSprite } from 'pixi-reactive';
+import { PixiCanvas, PixiText, TextStyle, PixiTilingSprite } from '@mcastiello/pixi-reactive';
 
 const style: TextStyle = {
   fontFamily: 'Courier New',

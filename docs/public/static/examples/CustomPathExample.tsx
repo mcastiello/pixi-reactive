@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineStyle, PixiCanvas, PixiGraphics, BezierCurve, Path, Point } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, BezierCurve, Path, Point } from '@mcastiello/pixi-reactive';
 
 const CustomPathExample: React.FC = () => {
   return (

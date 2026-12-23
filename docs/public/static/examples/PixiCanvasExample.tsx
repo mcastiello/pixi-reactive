@@ -1,5 +1,5 @@
 import React, { useReducer } from 'react';
-import { PixiCanvas, PixiTilingSprite, PixiSprite } from 'pixi-reactive';
+import { PixiCanvas, PixiTilingSprite, PixiSprite } from '@mcastiello/pixi-reactive';
 
 /**
  * List of textures. It supports image assets or JSON files created with TexturePacker

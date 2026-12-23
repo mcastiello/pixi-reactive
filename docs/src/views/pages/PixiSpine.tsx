@@ -1,7 +1,7 @@
 import { Block } from 'framework7-react';
 import { useCallback, useState } from 'react';
-import { PixiCanvas } from 'pixi-reactive';
-import { PixiSpine } from 'pixi-reactive-spine';
+import { PixiCanvas } from '@mcastiello/pixi-reactive';
+import { PixiSpine } from '@mcastiello/pixi-reactive-spine';
 import CodeViewer from '../CodeViewer';
 import PropsTable, { type PropsDefinition, StyledCode } from '../PropsTable';
 import { StyledIntroduction, StyledLink, StyledSectionTitle, StyledTitle } from '../StyledComponents';
@@ -94,11 +94,11 @@ const PixiSpineDoc = () => {
         <StyledLink href="https://esotericsoftware.com/spine-pixi" text="Spine runtime for PixiJS" external target="_blank" />.
         Install the add-on alongside Pixi Reactive.
         <Block>
-          <StyledCode>npm install pixi-reactive-spine</StyledCode>
+          <StyledCode>npm install @mcastiello/pixi-reactive-spine</StyledCode>
           <br />
           or
           <br />
-          <StyledCode>pnpm add pixi-reactive-spine</StyledCode>
+          <StyledCode>pnpm add @mcastiello/pixi-reactive-spine</StyledCode>
         </Block>
         Export a skeleton as JSON or binary data and a texture atlas from Spine 4.3. Keep the atlas and its page images in the same folder.
         Add the skeleton and atlas URLs to <StyledCode>PixiCanvas</StyledCode> and pass their aliases as{' '}

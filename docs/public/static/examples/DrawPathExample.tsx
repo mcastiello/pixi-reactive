@@ -1,6 +1,6 @@
 import { Link } from 'framework7-react';
 import React, { useCallback, useReducer } from 'react';
-import { LineStyle, PixiCanvas, PixiGraphics, Path, Point, PointerContextType, Coords } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, Path, Point, PointerContextType, Coords } from '@mcastiello/pixi-reactive';
 
 type DrawingState = {
   drawing: boolean;

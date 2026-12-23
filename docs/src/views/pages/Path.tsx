@@ -1,5 +1,5 @@
 import { Block, Link } from 'framework7-react';
-import { LineStyle, PixiCanvas, PixiGraphics, Path, Point, PointerContextType, Coords } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, Path, Point, PointerContextType, Coords } from '@mcastiello/pixi-reactive';
 import React, { useCallback, useReducer } from 'react';
 import { Pages } from '../../pages';
 import CodeViewer from '../CodeViewer';

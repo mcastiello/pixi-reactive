@@ -1,5 +1,5 @@
 import React from 'react';
-import { PixiCanvas, PixiAnimatedSprite } from 'pixi-reactive';
+import { PixiCanvas, PixiAnimatedSprite } from '@mcastiello/pixi-reactive';
 
 const textures = {
   coin: './static/assets/animation.json'

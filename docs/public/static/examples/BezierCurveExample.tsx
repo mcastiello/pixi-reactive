@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineStyle, PixiCanvas, PixiGraphics, BezierCurve } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, BezierCurve } from '@mcastiello/pixi-reactive';
 
 const BezierCurveExample: React.FC = () => {
   return (

@@ -1,5 +1,5 @@
 import React, { useCallback, useReducer, useState } from 'react';
-import { PixiCanvas, PixiSprite, PixiTilingSprite, ColorMatrixFilter, NightEffect } from 'pixi-reactive';
+import { PixiCanvas, PixiSprite, PixiTilingSprite, ColorMatrixFilter, NightEffect } from '@mcastiello/pixi-reactive';
 
 const textures = {
   galaxy: './static/assets/galaxy.png',

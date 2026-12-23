@@ -1,5 +1,5 @@
 {
-  "name": "pixi-reactive-tween",
+  "name": "@mcastiello/pixi-reactive-tween",
   "version": "0.2.0",
   "description": "Add support for tween animations to the pixi-reactive library",
   "author": "mcastiello",
@@ -12,6 +12,9 @@
   "main": "dist/index.js",
   "module": "dist/index.modern.js",
   "types": "dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "pnpm build:cjs && pnpm build:esm && tsc --emitDeclarationOnly",
     "build:cjs": "esbuild src/index.tsx --bundle --packages=external --format=cjs --target=es2019 --sourcemap --outfile=dist/index.js",
@@ -19,7 +22,7 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "pixi-reactive": "workspace:^",
+    "@mcastiello/pixi-reactive": "workspace:^",
     "react": "^19.3.1"
   },
   "dependencies": {
@@ -28,7 +31,7 @@
   "devDependencies": {
     "@types/react": "^19.3.0",
     "esbuild": "^0.28.2",
-    "pixi-reactive": "workspace:^",
+    "@mcastiello/pixi-reactive": "workspace:^",
     "react": "^19.3.1"
   },
   "files": [

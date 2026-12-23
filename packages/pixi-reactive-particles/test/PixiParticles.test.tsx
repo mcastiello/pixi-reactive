@@ -8,7 +8,7 @@ import { ParticleEmitter } from '../src/ParticleEmitter';
 import type { ParticleEmitterConfig } from '../src';
 
 const PIXI = await importPixiWithCanvas();
-const { AnimationContext, ParentContext, RenderingContext, TextureContext } = await import('pixi-reactive');
+const { AnimationContext, ParentContext, RenderingContext, TextureContext } = await import('@mcastiello/pixi-reactive');
 const { PixiParticles } = await import('../src');
 
 /** Reads the native particles from the emitter's batches in their rendered order. */

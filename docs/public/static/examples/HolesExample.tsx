@@ -1,5 +1,5 @@
 import React from 'react';
-import { FillStyle, PixiCanvas, PixiGraphics, Holes, Rectangle, Circle } from 'pixi-reactive';
+import { FillStyle, PixiCanvas, PixiGraphics, Holes, Rectangle, Circle } from '@mcastiello/pixi-reactive';
 
 export const HolesExample: React.FC = () => {
   return (

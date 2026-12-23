@@ -12,7 +12,7 @@ import {
   Point,
   Holes,
   Circle
-} from 'pixi-reactive';
+} from '@mcastiello/pixi-reactive';
 
 const textures = {
   stars: './static/assets/slow-stars.png'

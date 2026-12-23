@@ -1,5 +1,5 @@
 {
-  "name": "pixi-reactive-spine",
+  "name": "@mcastiello/pixi-reactive-spine",
   "version": "0.2.0",
   "description": "Integrate support for Spine Runtime into the pixi-reactive library",
   "author": "mcastiello",
@@ -12,14 +12,17 @@
   "main": "dist/index.js",
   "module": "dist/index.modern.js",
   "types": "dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "pnpm build:cjs && pnpm build:esm && tsc --emitDeclarationOnly",
-    "build:cjs": "esbuild src/index.tsx --bundle --external:pixi.js --external:pixi-reactive --external:react --external:@esotericsoftware/spine-core --jsx=automatic --format=cjs --target=es2019 --sourcemap --outfile=dist/index.js",
+    "build:cjs": "esbuild src/index.tsx --bundle --external:pixi.js --external:@mcastiello/pixi-reactive --external:react --external:@esotericsoftware/spine-core --jsx=automatic --format=cjs --target=es2019 --sourcemap --outfile=dist/index.js",
     "build:esm": "esbuild src/index.tsx --bundle --packages=external --jsx=automatic --format=esm --target=es2019 --sourcemap --outfile=dist/index.modern.js",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "pixi-reactive": "workspace:^",
+    "@mcastiello/pixi-reactive": "workspace:^",
     "react": "^19.3.1",
     "pixi.js": "^8.24.0"
   },
@@ -30,7 +33,7 @@
   "devDependencies": {
     "@types/react": "^19.3.0",
     "esbuild": "^0.28.2",
-    "pixi-reactive": "workspace:^",
+    "@mcastiello/pixi-reactive": "workspace:^",
     "react": "^19.3.1",
     "pixi.js": "^8.24.0"
   },

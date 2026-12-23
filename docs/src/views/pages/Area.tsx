@@ -1,6 +1,6 @@
 import { Block, Toggle } from 'framework7-react';
 import React, { useCallback, useReducer, useState } from 'react';
-import { PixiCanvas, PixiSprite, PixiTilingSprite, ColorMatrixFilter, HueEffect, Area } from 'pixi-reactive';
+import { PixiCanvas, PixiSprite, PixiTilingSprite, ColorMatrixFilter, HueEffect, Area } from '@mcastiello/pixi-reactive';
 import CodeViewer from '../CodeViewer';
 import PropsTable, { StyledCode, PropsDefinition } from '../PropsTable';
 import { StyledIntroduction, StyledSectionTitle, StyledTitle } from '../StyledComponents';

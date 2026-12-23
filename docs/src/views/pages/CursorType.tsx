@@ -1,6 +1,6 @@
 import React from 'react';
 import EnumeratorList from '../EnumeratorList';
-import { CursorType } from 'pixi-reactive';
+import { CursorType } from '@mcastiello/pixi-reactive';
 
 /** Lists the named values and examples for the CursorType enum. */
 const CursorTypeDoc: React.FC = () => {

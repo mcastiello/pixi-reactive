@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { PixiCanvas } from 'pixi-reactive';
-import { PixiSpine } from 'pixi-reactive-spine';
+import { PixiCanvas } from '@mcastiello/pixi-reactive';
+import { PixiSpine } from '@mcastiello/pixi-reactive-spine';
 
 const textures = {
   beaconSkeleton: './static/assets/spine-beacon/beacon.json',

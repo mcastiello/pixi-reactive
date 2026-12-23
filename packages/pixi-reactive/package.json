@@ -1,9 +1,10 @@
 {
-  "name": "pixi-reactive",
+  "name": "@mcastiello/pixi-reactive",
   "version": "2.0.0",
   "description": "A library to help integrate PIXI into a React project",
   "author": "mcastiello",
   "license": "MIT",
+  "publishConfig": { "access": "public" },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mcastiello/pixi-reactive.git",

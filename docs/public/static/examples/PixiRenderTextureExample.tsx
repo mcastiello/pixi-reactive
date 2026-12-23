@@ -1,5 +1,5 @@
 import React, { useReducer } from 'react';
-import { PixiCanvas, PixiTilingSprite, PixiRenderTexture, PixiSprite } from 'pixi-reactive';
+import { PixiCanvas, PixiTilingSprite, PixiRenderTexture, PixiSprite } from '@mcastiello/pixi-reactive';
 
 const textures = {
   galaxy: './static/assets/galaxy.png',

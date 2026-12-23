@@ -1,5 +1,5 @@
 import React, { useCallback, useReducer, useState } from 'react';
-import { PixiCanvas, PixiHtmlContainer, PixiTilingSprite, PixiSprite, Overflow } from 'pixi-reactive';
+import { PixiCanvas, PixiHtmlContainer, PixiTilingSprite, PixiSprite, Overflow } from '@mcastiello/pixi-reactive';
 import styled from 'styled-components';
 
 const textures = {

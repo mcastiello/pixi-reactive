@@ -1,6 +1,6 @@
 import React from 'react';
 import EnumeratorList from '../EnumeratorList';
-import { SpecialKeys } from 'pixi-reactive';
+import { SpecialKeys } from '@mcastiello/pixi-reactive';
 
 /** Lists the named values and examples for the SpecialKeys enum. */
 const SpecialKeysDoc: React.FC = () => {

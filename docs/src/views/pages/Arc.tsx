@@ -1,5 +1,5 @@
 import { Block } from 'framework7-react';
-import { LineStyle, PixiCanvas, PixiGraphics, Arc } from 'pixi-reactive';
+import { LineStyle, PixiCanvas, PixiGraphics, Arc } from '@mcastiello/pixi-reactive';
 import React from 'react';
 import CodeViewer from '../CodeViewer';
 import PropsTable, { PropsDefinition } from '../PropsTable';

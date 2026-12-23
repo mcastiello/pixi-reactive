@@ -1,0 +1,53 @@
+{
+  "skeleton": { "spine": "4.3.15", "width": 172, "height": 169 },
+  "bones": [
+    { "name": "root" },
+    { "name": "shadow", "parent": "root", "y": -66 },
+    { "name": "body", "parent": "root" },
+    { "name": "left-fin", "parent": "body", "x": -52, "y": -11 },
+    { "name": "right-fin", "parent": "body", "x": 52, "y": -11 },
+    { "name": "rotor", "parent": "body", "y": 52 }
+  ],
+  "slots": [
+    { "name": "shadow", "bone": "shadow", "attachment": "shadow" },
+    { "name": "left-fin", "bone": "left-fin", "attachment": "fin" },
+    { "name": "right-fin", "bone": "right-fin", "attachment": "fin" },
+    { "name": "body", "bone": "body", "attachment": "body" },
+    { "name": "rotor", "bone": "rotor", "attachment": "rotor" }
+  ],
+  "skins": [{
+    "name": "default",
+    "attachments": {
+      "shadow": { "shadow": { "width": 110, "height": 24 } },
+      "left-fin": { "fin": { "x": -5, "width": 40, "height": 54 } },
+      "right-fin": { "fin": { "x": 5, "scaleX": -1, "width": 40, "height": 54 } },
+      "body": { "body": { "width": 124, "height": 112 } },
+      "rotor": { "rotor": { "width": 108, "height": 28 } }
+    }
+  }],
+  "animations": {
+    "hover": {
+      "bones": {
+        "body": {
+          "translate": [{}, { "time": 0.45, "y": 10 }, { "time": 0.9 }, { "time": 1.35, "y": -6 }, { "time": 1.8 }],
+          "rotate": [{ "value": -3 }, { "time": 0.9, "value": 3 }, { "time": 1.8, "value": -3 }]
+        },
+        "left-fin": { "rotate": [{ "value": -8 }, { "time": 0.9, "value": 8 }, { "time": 1.8, "value": -8 }] },
+        "right-fin": { "rotate": [{ "value": 8 }, { "time": 0.9, "value": -8 }, { "time": 1.8, "value": 8 }] },
+        "rotor": { "rotate": [{ "value": -7 }, { "time": 0.9, "value": 7 }, { "time": 1.8, "value": -7 }] },
+        "shadow": { "scale": [{}, { "time": 0.45, "x": 0.82, "y": 0.85 }, { "time": 1.8 }] }
+      }
+    },
+    "scan": {
+      "bones": {
+        "body": {
+          "translate": [{ "x": -15 }, { "time": 0.7, "x": 15, "y": 5 }, { "time": 1.4, "x": -15 }],
+          "rotate": [{ "value": -8 }, { "time": 0.7, "value": 8 }, { "time": 1.4, "value": -8 }]
+        },
+        "left-fin": { "rotate": [{ "value": 20 }, { "time": 0.7, "value": -15 }, { "time": 1.4, "value": 20 }] },
+        "right-fin": { "rotate": [{ "value": 15 }, { "time": 0.7, "value": -20 }, { "time": 1.4, "value": 15 }] },
+        "rotor": { "rotate": [{ "value": 25 }, { "time": 0.7, "value": -25 }, { "time": 1.4, "value": 25 }] }
+      }
+    }
+  }
+}

@@ -1,87 +1,44 @@
-![PIXIReactive Logo](https://mcastiello.github.io/pixi-reactive/static/assets/pixi-reactive.png)
+![PIXIReactive Logo](./docs/public/static/assets/pixi-reactive.png)
 # pixi-reactive
 > The `PixiReactive` library is a quick way to use all the features provided by [PIXI](http://pixijs.download/release/docs/index.html)
 > inside a [React](https://reactjs.org/) virtual DOM. The ultimate goal is to encapsulate all the PIXI elements inside React Function Components that can be easily added to your project. As a matter of fact, in most use cases, you may never need to instantiate a PIXI object yourself. You won't need to load a renderer or worry about the animation loop, and the page resize. You just need to add a `PixiCanvas` to your component and start coding your game or animation.
 >
 > You will also be able to mix HTML content with PIXI objects... I mean, you may never need it, but it's there...
 
-[![NPM](https://img.shields.io/npm/v/pixi-reactive.svg)](https://www.npmjs.com/package/pixi-reactive) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com)
+The packages target React 19 and PixiJS 8. The particle component keeps its emitter configuration and renders with PixiJS's native `ParticleContainer`. See the [live documentation](https://mcastiello.github.io/pixi-reactive/).
 
-## Install
-This library uses both `React` and `PIXI` as peer dependencies, which basically means that they are required, but they are not automatically imported, so that you can use your own versions and you won't have duplicates among your node modules. So, depending on your favourite package manager, you will need to install all the 3 libraries as follows:
-```bash
-npm install react pixi.js pixi-reactive
+## Workspace
+
+| Project | Purpose |
+| --- | --- |
+| [pixi-reactive](packages/pixi-reactive/README.md) | Canvas, containers, sprites, graphics, textures, and filters |
+| [pixi-reactive-particles](packages/pixi-reactive-particles/README.md) | Particle emitters |
+| [pixi-reactive-spine](packages/pixi-reactive-spine/README.md) | Spine skeleton animations |
+| [pixi-reactive-tween](packages/pixi-reactive-tween/README.md) | Tween animations |
+| [Documentation](docs/README.md) | Source and examples for the documentation site |
+
+## Development
+
+Use Node.js 24 and the pnpm version pinned in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm typecheck
+pnpm lint
+pnpm test
 ```
-or
-```bash
-yarn add react pixi.js pixi-reactive
-```
 
-## Usage
+Run `pnpm build:docs` to build the site and its workspace dependencies. Run `pnpm test:docs` to test that build in Chromium. For browser setup and local preview, see the [docs README](docs/README.md).
 
-```tsx
-import React, { useReducer } from 'react';
-import { PixiCanvas, PixiTilingSprite, PixiSprite } from 'pixi-reactive';
+Run `pnpm storybook` to explore the documentation examples independently. Run `pnpm build:storybook` and `pnpm test:storybook` to build and check those stories in Chromium.
 
-/**
- * List of textures. It supports image assets or JSON files created with TexturePacker
- */
-const textures = {
-  galaxy: './static/assets/galaxy.png',
-  stars: './static/assets/slow-stars.png',
-  ship: './static/assets/spaceship.png'
-};
+Run `pnpm test:coverage` to check the workspace's unit coverage thresholds.
 
-type Space = {
-  galaxyTileX: number;
-  starsTileX: number;
-  direction: boolean;
-  shipY: number;
-};
+Run `pnpm changeset` when changing a published package. After a merge to `main`, the version workflow consumes pending changesets and pushes the package versions, changelogs, and lockfile to `main`. It dispatches the release workflow with the SHA of that version commit and its parent. The release builds and tests that commit, then publishes the changed packages to npm and creates their GitHub releases.
 
-/**
- * Update all the properties that will affect the scene using a React reducer.
- * @param {Space} state
- * @returns {Space}
- */
-const updateScene = (state: Space): Space => {
-  let newDirection = state.direction;
+Create a `main-push` environment restricted to `main`. Set its `RELEASE_APP_CLIENT_ID` variable and `RELEASE_APP_PRIVATE_KEY` secret for a GitHub App installed on this repository with **Contents** read and write access. In the `main` branch ruleset, add the App to the bypass list with **Always allow** so it can push the version commit.
 
-  if ((state.direction && state.shipY <= 60) || (!state.direction && state.shipY >= 240)) {
-    newDirection = !state.direction;
-  }
-  return {
-    galaxyTileX: state.galaxyTileX - 0.1,
-    starsTileX: state.starsTileX - 0.5,
-    direction: newDirection,
-    shipY: newDirection ? state.shipY - 0.5 : state.shipY + 0.5
-  };
-};
+On npm, register `mcastiello/pixi-reactive` and `release.yml` as the trusted publisher for each package and allow direct publishing. The workflow also accepts an existing `NPM_TOKEN` repository secret while npm allows direct token-based publishing. [npm trusted publishing setup](https://docs.npmjs.com/trusted-publishers/)
 
-const PixiCanvasExample: React.FC = () => {
-  // Generate the scene state and the update function
-  const [state, update] = useReducer(updateScene, {
-    galaxyTileX: 0,
-    starsTileX: 0,
-    direction: false,
-    shipY: 150
-  });
-
-  return (
-    <PixiCanvas textures={textures} onUpdate={update}>
-      <PixiTilingSprite texture={'galaxy'} tileX={state.galaxyTileX} />
-      <PixiTilingSprite texture={'stars'} tileX={state.starsTileX} />
-      <PixiSprite texture={'ship'} x={30} y={state.shipY} anchorY={0.5} />
-    </PixiCanvas>
-  );
-};
-```
-For more detailed information, please refer to the [Online Documentation](https://mcastiello.github.io/pixi-reactive/).
-
-## Coming Next
-The following are a few things I'm going to add in the next few releases (in order of priority).
-- `PixiSpine` - Another external plugin, this one is going to integrate support for the [Spine Runtime](https://github.com/pixijs/pixi-spine).
-
-## License
-
-MIT © [mcastiello](https://github.com/mcastiello)
+The documentation workflow deploys pushes to `main` to GitHub Pages. Set the Pages publishing source to **GitHub Actions** in the repository settings.

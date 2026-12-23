@@ -1,0 +1,19 @@
+packages:
+  - packages/*
+  - docs
+
+allowBuilds:
+  esbuild: false
+  framework7: false
+
+packageExtensions:
+  # This Framework7 React release imports prop-types without declaring it.
+  framework7-react@5.7.14:
+    dependencies:
+      prop-types: ^15.8.1
+
+overrides:
+  # Keep the docs highlighter layout while using the PrismJS security fix.
+  refractor@3.6.0>prismjs: 1.30.0
+  # Apply the patched glob release to Storybook's optional docgen integration.
+  '@joshwooding/vite-plugin-react-docgen-typescript>glob': ^14.0.6

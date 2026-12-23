@@ -1,0 +1,70 @@
+name: Release versioned packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      before-sha:
+        description: Parent commit before Changesets versioned the packages
+        required: true
+        type: string
+      version-sha:
+        description: Commit containing the Changesets version updates
+        required: true
+        type: string
+
+concurrency:
+  group: release-main
+  queue: max
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Check out the version commit
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ inputs.before-sha }}
+          VERSION_SHA: ${{ inputs.version-sha }}
+        run: |
+          if [[ ! "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ || ! "$VERSION_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'Expected full commit SHAs for the version commit and its parent.' >&2
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$VERSION_SHA" HEAD ||
+            [[ "$(git show -s --format=%P "$VERSION_SHA")" != "$BEFORE_SHA" ]] ||
+            [[ "$(git show -s --format=%s "$VERSION_SHA")" != 'chore: version packages' ]]; then
+            echo 'Expected a Changesets version commit with the supplied parent on main.' >&2
+            exit 1
+          fi
+          git checkout --detach "$VERSION_SHA"
+
+      - uses: ./.github/actions/setup
+      - run: pnpm lint
+      - run: pnpm build:packages
+      - run: pnpm exec vitest run
+
+      - name: Publish changed packages and create GitHub releases
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ inputs.before-sha }}
+          VERSION_SHA: ${{ inputs.version-sha }}
+          GH_TOKEN: ${{ github.token }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          # A delayed dispatch can report a newer branch tip than the commit being published.
+          if [[ "$GITHUB_SHA" != "$VERSION_SHA" ]]; then
+            export PNPM_CONFIG_PROVENANCE=false
+          fi
+          node .github/scripts/release-packages.mjs

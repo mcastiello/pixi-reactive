@@ -1,0 +1,13 @@
+name: Set up the workspace
+description: Install the pinned pnpm version, Node.js, and workspace dependencies
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '24'
+        cache: pnpm
+        registry-url: https://registry.npmjs.org
+    - run: pnpm install --frozen-lockfile
+      shell: bash

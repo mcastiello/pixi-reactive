@@ -1,0 +1,12 @@
+beacon.png
+size: 256, 128
+filter: Linear, Linear
+pma: false
+body
+bounds: 0, 0, 124, 112
+rotor
+bounds: 128, 4, 108, 28
+fin
+bounds: 128, 36, 40, 54
+shadow
+bounds: 128, 94, 110, 24

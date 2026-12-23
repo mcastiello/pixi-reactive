@@ -1,0 +1,42 @@
+{
+  "name": "pixi-reactive-docs",
+  "version": "0.1.0",
+  "description": "Documentation for the Pixi Reactive libraries",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "vite",
+    "build": "pnpm typecheck && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test:browser": "playwright test",
+    "storybook": "storybook dev --port 6006",
+    "build:storybook": "storybook build",
+    "test:storybook": "playwright test --config storybook.playwright.config.ts"
+  },
+  "dependencies": {
+    "framework7": "^5.7.14",
+    "framework7-icons": "^5.0.5",
+    "framework7-react": "^5.7.14",
+    "pixi-reactive": "workspace:*",
+    "pixi-reactive-particles": "workspace:*",
+    "pixi-reactive-spine": "workspace:*",
+    "pixi-reactive-tween": "workspace:*",
+    "pixi.js": "^8.24.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-syntax-highlighter": "15.4.3",
+    "styled-components": "^5.3.11"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@storybook/react-vite": "10.6.11",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@types/styled-components": "^5.1.36",
+    "storybook": "10.6.11",
+    "vite": "^8.4.5"
+  }
+}

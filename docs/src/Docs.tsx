@@ -68,7 +68,7 @@ const Docs: React.FC<{ routes: RouteType[] }> = ({ routes }) => {
               <Title>Pixi Reactive</Title>
               <NavRight>
                 <Link href={'#'} external>
-                  <Logo alt={'Pixi Reactive'} src={'./static/assets/pixi-reactive.png'} />
+                  <Logo alt={'Pixi Reactive'} src={'./static/assets/pixi-reactive.svg'} />
                 </Link>
               </NavRight>
             </Navbar>

@@ -1,4 +1,4 @@
-![PIXIReactive Logo](./docs/public/static/assets/pixi-reactive.png)
+![Pixi Reactive logo](./docs/public/static/assets/pixi-reactive.svg)
 # pixi-reactive
 
 [Read the documentation on GitHub Pages](https://mcastiello.github.io/pixi-reactive/)

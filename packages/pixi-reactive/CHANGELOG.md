@@ -1,5 +1,11 @@
 # @mcastiello/pixi-reactive
 
+## 2.0.3
+
+### Patch Changes
+
+- de6d600: Update repo logo
+
 ## 2.0.2
 
 ### Patch Changes

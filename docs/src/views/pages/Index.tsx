@@ -13,7 +13,7 @@ const Index: React.FC = () => {
   return (
     <>
       <div style={{ textAlign: 'center' }}>
-        <img src={'./static/assets/pixi-reactive.png'} alt={'Pixi Reactive'} />
+        <img src={'./static/assets/pixi-reactive.svg'} alt={'Pixi Reactive'} />
       </div>
       <StyledIntroduction>
         The <StyledCode>PixiReactive</StyledCode> library is a quick way to use all the features provided by{' '}

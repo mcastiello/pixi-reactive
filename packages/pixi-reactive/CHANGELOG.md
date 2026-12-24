@@ -1,5 +1,11 @@
 # @mcastiello/pixi-reactive
 
+## 2.0.2
+
+### Patch Changes
+
+- e0dfd74: Report pointer and touch positions in canvas coordinates for offset, scrolled, CSS-scaled, and retina canvases. Use the same coordinates for events from HTML overlays and accept positions on the canvas origin.
+
 ## 2.0.1
 
 ### Patch Changes
